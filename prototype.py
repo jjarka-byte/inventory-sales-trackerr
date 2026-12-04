@@ -2,6 +2,21 @@
 
 # Final Project
 
+def validate_text(value):
+    return value != ""
+
+
+def validate_price(price):
+    return price > 0
+
+
+def validate_inventory(quantity):
+    return quantity >= 0
+
+
+def validate_transaction_quantity(quantity):
+    return quantity > 0
+
 product_name = "Notebook"
 price = 2.50
 quantity = 20
