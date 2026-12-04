@@ -115,3 +115,10 @@ P100, Notebook, Office, $2.50, Qty: 20
 Sales Receipt Line
 
 4 x Notebook at $2.50 = $10.00
+
+
+# Week 4
+- Valid Sale: Sell 4 of 20 - Accepted ($10.00), Qty: 16
+- Duplicate SKU: P100 - Rejected, Qty: 20
+- Blank Name: "   " - Rejected, Qty: 20
+- Oversell: Sell 50 of 16 - Rejected, Qty: 16
