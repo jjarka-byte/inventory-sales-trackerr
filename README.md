@@ -128,62 +128,63 @@ Sales Receipt Line
 
 Add Product
 
-INPUT sku
-INPUT name
-INPUT category
-INPUT price
-INPUT quantity
+Input sku
+Input name
+Input category
+Input price
+Input quantity
 
 IF sku already exists
-    DISPLAY error
-    STOP
+Display error
+Stop
 
-ADD product
+Add product
 
-DISPLAY success message 
+Display success message 
 
 Restock Product
 
-INPUT sku
+Input sku
 
-FIND product
+Find product
 
-INPUT restock quantity
+Input restock quantity
 
-IF restock quantity <= 0
-    DISPLAY error
-    STOP
+If restock quantity <= 0
+Display error
+Stop
 
-ADD quantity
+Add quantity
 
-DISPLAY updated quantity
+Display updated quantity
 
 Record Sale
 
 INPUT sku
 
-FIND product
+Find product
 
-INPUT sale quantity
+Input sale quantity
 
-IF sale quantity > inventory
-    DISPLAY oversell error
-    STOP
+
+If sale quantity > inventory
+Display oversell error
+Stop
 
 subtotal = sale quantity * price
 
 quantity = quantity - sale quantity
 
-DISPLAY subtotal
-DISPLAY remaining quantity
+Display subtotal
+Display remaining quantity
 
 Inventory Report
 
-FOR each product
+For each product
 
-DISPLAY product information
+Display product information
 
-END FOR
+End For
 
 # Workflow Decomposition
 
@@ -201,7 +202,7 @@ record_sale()
 inventory_report()
 display_menu()
 
-# Menu 
+# Menu MOck-up
 
 1. Add Product
 2. Find Product by SKU
