@@ -122,3 +122,92 @@ Sales Receipt Line
 - Duplicate SKU: P100 - Rejected, Qty: 20
 - Blank Name: "   " - Rejected, Qty: 20
 - Oversell: Sell 50 of 16 - Rejected, Qty: 16
+
+
+# Week 5 
+
+Add Product
+
+INPUT sku
+INPUT name
+INPUT category
+INPUT price
+INPUT quantity
+
+IF sku already exists
+    DISPLAY error
+    STOP
+
+ADD product
+
+DISPLAY success message 
+
+Restock Product
+
+INPUT sku
+
+FIND product
+
+INPUT restock quantity
+
+IF restock quantity <= 0
+    DISPLAY error
+    STOP
+
+ADD quantity
+
+DISPLAY updated quantity
+
+Record Sale
+
+INPUT sku
+
+FIND product
+
+INPUT sale quantity
+
+IF sale quantity > inventory
+    DISPLAY oversell error
+    STOP
+
+subtotal = sale quantity * price
+
+quantity = quantity - sale quantity
+
+DISPLAY subtotal
+DISPLAY remaining quantity
+
+Inventory Report
+
+FOR each product
+
+DISPLAY product information
+
+END FOR
+
+# Workflow Decomposition
+
+Functions
+
+validate_text()
+validate_price()
+validate_inventory()
+validate_transaction_quantity()
+
+add_product()
+find_product_by_sku()
+restock_product()
+record_sale()
+inventory_report()
+display_menu()
+
+# Menu 
+
+1. Add Product
+2. Find Product by SKU
+3. Restock Product
+4. Record Sale
+5. Inventory Report
+6. Save Data
+7. Load Data
+8. Quit
