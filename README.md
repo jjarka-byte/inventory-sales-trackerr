@@ -134,7 +134,7 @@ Input category
 Input price
 Input quantity
 
-IF sku already exists
+If sku already exists
 Display error
 Stop
 
@@ -160,7 +160,7 @@ Display updated quantity
 
 Record Sale
 
-INPUT sku
+Input sku
 
 Find product
 
