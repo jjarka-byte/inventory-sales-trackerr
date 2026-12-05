@@ -2,67 +2,85 @@
 
 # Final Project
 
-def validate_text(value):
-    return bool(value.strip())
+products = {}
 
 
-def validate_price(price):
-    return price > 0
+def display_menu():
+    print("\nInventory and Sales Tracker")
+    print("1. Add Product")
+    print("2. Find Product")
+    print("3. Restock Product")
+    print("4. Record Sale")
+    print("5. Quit")
 
 
-def validate_inventory(quantity):
-    return quantity >= 0
+def add_product():
+    sku = input("Enter SKU: ")
+    name = input("Enter Product Name: ")
+
+    products[sku] = {
+        "name": name,
+        "quantity": 0
+    }
+
+    print("Product added.")
 
 
-def validate_transaction_quantity(quantity):
-    return quantity > 0
+def find_product():
+    sku = input("Enter SKU: ")
+
+    if sku in products:
+        print(products[sku])
+    else:
+        print("Product not found.")
 
 
-sku = "P100"
-existing_sku = "P100"
+def restock_product():
+    sku = input("Enter SKU: ")
 
-product_name = "Notebook"
-category = "Supplies"
-price = 2.50
-quantity = 20
-
-
-if sku == existing_sku:
-    print("Duplicate SKU rejected")
-    print(f"Remaining Quantity: {quantity}")
-else:
-    print("SKU accepted")
+    if sku in products:
+        amount = int(input("Restock Amount: "))
+        products[sku]["quantity"] += amount
+        print("Product restocked.")
+    else:
+        print("Product not found.")
 
 
-blank_name = "   "
-if not validate_text(blank_name):
-    print("Blank name rejected")
-    print(f"Remaining Quantity: {quantity}")
-else:
-    print("Name accepted")
+def record_sale():
+    sku = input("Enter SKU: ")
+
+    if sku in products:
+        amount = int(input("Sale Quantity: "))
+
+        if amount > products[sku]["quantity"]:
+            print("Sale rejected.")
+        else:
+            products[sku]["quantity"] -= amount
+            print("Sale recorded.")
+    else:
+        print("Product not found.")
 
 
-sale_quantity = 4
-if not validate_transaction_quantity(sale_quantity):
-    print("Sale rejected: quantity must be greater than 0")
-elif sale_quantity > quantity:
-    print("Sale rejected: oversell attempt")
-    print(f"Remaining Quantity: {quantity}")
-else:
-    subtotal = price * sale_quantity
-    quantity = quantity - sale_quantity
-    print(f"Product: {product_name}")
-    print(f"Sale Quantity: {sale_quantity}")
-    print(f"Subtotal: ${subtotal:.2f}")
-    print(f"Remaining Quantity: {quantity}")
+while True:
+    display_menu()
 
-oversell_quantity = 50
-if not validate_transaction_quantity(oversell_quantity):
-    print("Sale rejected: quantity must be greater than 0")
-elif oversell_quantity > quantity:
-    print("Oversell rejected")
-    print(f"Remaining Quantity: {quantity}")
-else:
-    subtotal = price * oversell_quantity
-    quantity = quantity - oversell_quantity
-    print(f"Remaining Quantity: {quantity}")
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        add_product()
+
+    elif choice == "2":
+        find_product()
+
+    elif choice == "3":
+        restock_product()
+
+    elif choice == "4":
+        record_sale()
+
+    elif choice == "5":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Option not available yet.")
