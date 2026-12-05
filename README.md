@@ -237,3 +237,25 @@ Input: Product price $2.5
 Expected: Display as $2.50
 Actual: Passed
 
+# Week 8 Test Log
+
+Test 1
+Added five products
+Expected: Inventory Report shows five products
+Actual: Passed
+
+Test 2
+Recorded three sales
+Expected: Sales History Report shows three sales
+Actual: Passed
+
+Test 3
+Updated a product price
+Expected: Product updated and sales history preserved
+Actual: Passed
+
+Test 4
+Low Stock Report
+Expected: Display products with low inventory
+Actual: Passed
+

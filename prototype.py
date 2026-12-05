@@ -4,6 +4,8 @@
 
 products = {}
 
+sales_history = []
+
 
 def display_menu():
     print("\nInventory and Sales Tracker")
@@ -13,7 +15,10 @@ def display_menu():
     print("4. Restock Product")
     print("5. Record Sale")
     print("6. Inventory Report")
-    print("7. Quit")
+    print("7. Low Stock Report")
+    print("8. Sales History Report")
+    print("9. Update Product")
+    print("10. Quit")
 
 
 def add_product():
@@ -27,12 +32,14 @@ def add_product():
     category = input("Enter Category: ").strip()
     price = float(input("Enter Unit Price: "))
     quantity = int(input("Enter Quantity: "))
+    low_stock = int(input("Enter Low Stock Threshold: "))
 
     products[sku] = {
         "name": name,
         "category": category,
         "price": price,
-        "quantity": quantity
+        "quantity": quantity,
+        "low_stock": low_stock
     }
 
     print("Product added successfully")
@@ -49,6 +56,7 @@ def find_product_by_sku():
         print(f"Category: {product['category']}")
         print(f"Price: ${product['price']:.2f}")
         print(f"Quantity: {product['quantity']}")
+        print(f"Low Stock Threshold: {product['low_stock']}")
 
     else:
         print("Product not found")
@@ -63,7 +71,8 @@ def search_product_name():
 
         if search_text in product["name"].lower():
 
-            print(f"\nSKU: {sku}")
+            print("\n-------------------")
+            print(f"SKU: {sku}")
             print(f"Name: {product['name']}")
             print(f"Category: {product['category']}")
             print(f"Price: ${product['price']:.2f}")
@@ -114,6 +123,15 @@ def record_sale():
 
     products[sku]["quantity"] -= quantity
 
+    sale = {
+        "sku": sku,
+        "name": products[sku]["name"],
+        "quantity": quantity,
+        "subtotal": subtotal
+    }
+
+    sales_history.append(sale)
+
     print(f"Subtotal: ${subtotal:.2f}")
     print(f"Remaining Quantity: {products[sku]['quantity']}")
 
@@ -124,6 +142,8 @@ def inventory_report():
         print("No products available")
         return
 
+    print("\n===== Inventory Report =====")
+
     for sku, product in products.items():
 
         print("\n-------------------")
@@ -132,6 +152,74 @@ def inventory_report():
         print(f"Category: {product['category']}")
         print(f"Price: ${product['price']:.2f}")
         print(f"Quantity: {product['quantity']}")
+        print(f"Low Stock Threshold: {product['low_stock']}")
+
+
+def low_stock_report():
+
+    found = False
+
+    print("\n===== Low Stock Report =====")
+
+    for sku, product in products.items():
+
+        if product["quantity"] <= product["low_stock"]:
+
+            print("\n-------------------")
+            print(f"SKU: {sku}")
+            print(f"Name: {product['name']}")
+            print(f"Quantity: {product['quantity']}")
+
+            found = True
+
+    if not found:
+        print("No low-stock products")
+
+
+def sales_history_report():
+
+    if not sales_history:
+        print("No sales recorded")
+        return
+
+    print("\n===== Sales History Report =====")
+
+    for sale in sales_history:
+
+        print(
+            f"{sale['sku']} | "
+            f"{sale['name']} | "
+            f"Qty: {sale['quantity']} | "
+            f"Subtotal: ${sale['subtotal']:.2f}"
+        )
+
+
+def update_product():
+
+    sku = input("Enter SKU: ").strip().upper()
+
+    if sku not in products:
+        print("Product not found")
+        return
+
+    product = products[sku]
+
+    print("Leave blank to keep current value.")
+
+    name = input(f"Name ({product['name']}): ").strip()
+    category = input(f"Category ({product['category']}): ").strip()
+    price = input(f"Price ({product['price']}): ").strip()
+
+    if name:
+        product["name"] = name
+
+    if category:
+        product["category"] = category
+
+    if price:
+        product["price"] = float(price)
+
+    print("Product updated successfully")
 
 
 while True:
@@ -159,6 +247,15 @@ while True:
         inventory_report()
 
     elif choice == "7":
+        low_stock_report()
+
+    elif choice == "8":
+        sales_history_report()
+
+    elif choice == "9":
+        update_product()
+
+    elif choice == "10":
         print("Goodbye")
         break
 
