@@ -212,3 +212,28 @@ display_menu()
 6. Save Data
 7. Load Data
 8. Quit
+
+
+# Week 7 Test Log
+
+Test 1
+Input: " p100 "
+Expected: P100
+Actual: Passed
+
+Test 2
+Input: "note"
+Expected: Notebook returned
+Actual: Passed
+
+Test 3
+Input: "NOTE"
+Expected: Notebook returned
+Actual: Passed
+
+Test 4
+Input: Product price $2.5
+
+Expected: Display as $2.50
+Actual: Passed
+
