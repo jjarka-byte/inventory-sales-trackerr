@@ -25,7 +25,7 @@ Small retail store inventory and sales tracking system.
 
 The project is complete when products, inventory, sales, reports, and data saving/loading work correctly.
 
-
+---------------------
 
 # Product Fields
 
@@ -43,6 +43,7 @@ Low-Stock Threshold - Quantity level that indicates low stock
 
 Active Status - Indicates whether a product is active or inactive
 
+---------------------
 # Sample Products
 
 SKU: P100
@@ -69,7 +70,7 @@ Quantity: 10
 Low-Stock Threshold: 3
 Active Status: True
 
-
+---------------------
 # Restock State Trace
 
 Before Restock
@@ -87,7 +88,7 @@ After Restock
 
 Quantity: 30
 
-
+---------------------
 # Sale State Trace
 
 Before Sale
@@ -105,7 +106,7 @@ After Sale
 
 Quantity: 16
 
-
+---------------------
 # Expected Output
 
 Inventory Line
@@ -116,14 +117,14 @@ Sales Receipt Line
 
 4 x Notebook at $2.50 = $10.00
 
-
+---------------------
 # Week 4
 - Valid Sale: Sell 4 of 20 - Accepted ($10.00), Qty: 16
 - Duplicate SKU: P100 - Rejected, Qty: 20
 - Blank Name: "   " - Rejected, Qty: 20
 - Oversell: Sell 50 of 16 - Rejected, Qty: 16
 
-
+---------------------
 # Week 5 
 
 Add Product
@@ -186,6 +187,7 @@ Display product information
 
 End For
 
+---------------------
 # Workflow Decomposition
 
 Functions
@@ -202,6 +204,7 @@ record_sale()
 inventory_report()
 display_menu()
 
+-----------------
 # Menu MOck-up
 
 1. Add Product
@@ -213,7 +216,7 @@ display_menu()
 7. Load Data
 8. Quit
 
-
+--------------------------
 # Week 7 Test Log
 
 Test 1
@@ -236,7 +239,7 @@ Input: Product price $2.5
 
 Expected: Display as $2.50
 Actual: Passed
-
+-------------------------
 # Week 8 Test Log
 
 Test 1
@@ -259,3 +262,59 @@ Low Stock Report
 Expected: Display products with low inventory
 Actual: Passed
 
+----------------
+# Week 9 UML Diagram 
+
+ Product
+-------------
+sku                     
+name                      
+category                  
+price                     
+quantity                  
+low_stock 
+--------------
+restock()                 
+sell()                    
+is_low_stock()            
+__str__() 
+
+# Week 9 Test Log
+
+Test 1
+Create Product with quantity = -5
+
+Expected:
+Quantity cannot be negative
+
+Actual:
+Passed
+
+Test 2
+Product quantity = 3
+Low Stock Threshold = 5
+
+Expected:
+is_low_stock() returns True
+
+Actual:
+Passed
+
+Test 3
+Restock Product
+
+Expected:
+Quantity increases
+
+Actual:
+Passed
+
+Test 4
+Oversell Product
+
+Expected:
+Oversell rejected
+
+Actual:
+Passed
+-------------

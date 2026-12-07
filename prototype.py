@@ -2,6 +2,46 @@
 
 # Final Project
 
+class Product:
+
+    def __init__(self, sku, name, category, price, quantity, low_stock):
+        if quantity < 0:
+            raise ValueError("Quantity cannot be negative")
+
+        self.sku = sku
+        self.name = name
+        self.category = category
+        self.price = price
+        self.quantity = quantity
+        self.low_stock = low_stock
+
+    def restock(self, amount):
+        if amount <= 0:
+            raise ValueError("Invalid quantity")
+
+        self.quantity += amount
+
+    def sell(self, amount):
+        if amount <= 0:
+            raise ValueError("Invalid quantity")
+
+        if amount > self.quantity:
+            raise ValueError("Oversell rejected")
+
+        self.quantity -= amount
+
+    def is_low_stock(self):
+        return self.quantity <= self.low_stock
+
+    def __str__(self):
+        return (
+            f"{self.sku} | "
+            f"{self.name} | "
+            f"{self.category} | "
+            f"${self.price:.2f} | "
+            f"Qty: {self.quantity}"
+        )
+
 products = {}
 
 sales_history = []
@@ -34,13 +74,14 @@ def add_product():
     quantity = int(input("Enter Quantity: "))
     low_stock = int(input("Enter Low Stock Threshold: "))
 
-    products[sku] = {
-        "name": name,
-        "category": category,
-        "price": price,
-        "quantity": quantity,
-        "low_stock": low_stock
-    }
+    products[sku] = Product(
+        sku,
+        name,
+        category,
+        price,
+        quantity,
+        low_stock
+    )
 
     print("Product added successfully")
 
@@ -51,12 +92,12 @@ def find_product_by_sku():
     if sku in products:
         product = products[sku]
 
-        print(f"SKU: {sku}")
-        print(f"Name: {product['name']}")
-        print(f"Category: {product['category']}")
-        print(f"Price: ${product['price']:.2f}")
-        print(f"Quantity: {product['quantity']}")
-        print(f"Low Stock Threshold: {product['low_stock']}")
+        print(f"SKU: {product.sku}")
+        print(f"Name: {product.name}")
+        print(f"Category: {product.category}")
+        print(f"Price: ${product.price:.2f}")
+        print(f"Quantity: {product.quantity}")
+        print(f"Low Stock Threshold: {product.low_stock}")
 
     else:
         print("Product not found")
@@ -69,14 +110,13 @@ def search_product_name():
 
     for sku, product in products.items():
 
-        if search_text in product["name"].lower():
-
+        if search_text in product.name.lower():
             print("\n-------------------")
-            print(f"SKU: {sku}")
-            print(f"Name: {product['name']}")
-            print(f"Category: {product['category']}")
-            print(f"Price: ${product['price']:.2f}")
-            print(f"Quantity: {product['quantity']}")
+            print(f"SKU: {product.sku}")
+            print(f"Name: {product.name}")
+            print(f"Category: {product.category}")
+            print(f"Price: ${product.price:.2f}")
+            print(f"Quantity: {product.quantity}")
 
             found = True
 
@@ -93,13 +133,12 @@ def restock_product():
 
     amount = int(input("Enter restock quantity: "))
 
-    if amount <= 0:
-        print("Invalid quantity")
-        return
+    try:
+        products[sku].restock(amount)
+        print("Inventory updated")
 
-    products[sku]["quantity"] += amount
-
-    print("Inventory updated")
+    except ValueError as error:
+        print(error)
 
 
 def record_sale():
@@ -111,21 +150,18 @@ def record_sale():
 
     quantity = int(input("Enter sale quantity: "))
 
-    if quantity <= 0:
-        print("Invalid quantity")
+    try:
+        products[sku].sell(quantity)
+
+    except ValueError as error:
+        print(error)
         return
 
-    if quantity > products[sku]["quantity"]:
-        print("Oversell rejected")
-        return
-
-    subtotal = quantity * products[sku]["price"]
-
-    products[sku]["quantity"] -= quantity
+    subtotal = quantity * products[sku].price
 
     sale = {
         "sku": sku,
-        "name": products[sku]["name"],
+        "name": products[sku].name,
         "quantity": quantity,
         "subtotal": subtotal
     }
@@ -133,8 +169,7 @@ def record_sale():
     sales_history.append(sale)
 
     print(f"Subtotal: ${subtotal:.2f}")
-    print(f"Remaining Quantity: {products[sku]['quantity']}")
-
+    print(f"Remaining Quantity: {products[sku].quantity}")
 
 def inventory_report():
 
@@ -148,11 +183,11 @@ def inventory_report():
 
         print("\n-------------------")
         print(f"SKU: {sku}")
-        print(f"Name: {product['name']}")
-        print(f"Category: {product['category']}")
-        print(f"Price: ${product['price']:.2f}")
-        print(f"Quantity: {product['quantity']}")
-        print(f"Low Stock Threshold: {product['low_stock']}")
+        print(f"Name: {product.name}")
+        print(f"Category: {product.category}")
+        print(f"Price: ${product.price:.2f}")
+        print(f"Quantity: {product.quantity}")
+        print(f"Low Stock Threshold: {product.low_stock}")
 
 
 def low_stock_report():
@@ -163,12 +198,12 @@ def low_stock_report():
 
     for sku, product in products.items():
 
-        if product["quantity"] <= product["low_stock"]:
+        if product.is_low_stock():
 
             print("\n-------------------")
-            print(f"SKU: {sku}")
-            print(f"Name: {product['name']}")
-            print(f"Quantity: {product['quantity']}")
+            print(f"SKU: {product.sku}")
+            print(f"Name: {product.name}")
+            print(f"Quantity: {product.quantity}")
 
             found = True
 
@@ -206,18 +241,18 @@ def update_product():
 
     print("Leave blank to keep current value.")
 
-    name = input(f"Name ({product['name']}): ").strip()
-    category = input(f"Category ({product['category']}): ").strip()
-    price = input(f"Price ({product['price']}): ").strip()
+    name = input(f"Name ({product.name}): ").strip()
+    category = input(f"Category ({product.category}): ").strip()
+    price = input(f"Price ({product.price}): ").strip()
 
     if name:
-        product["name"] = name
+        product.name = name
 
     if category:
-        product["category"] = category
+        product.category = category
 
     if price:
-        product["price"] = float(price)
+        product.price = float(price)
 
     print("Product updated successfully")
 
