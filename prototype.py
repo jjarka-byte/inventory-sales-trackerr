@@ -70,9 +70,14 @@ def add_product():
 
     name = input("Enter Product Name: ").strip()
     category = input("Enter Category: ").strip()
-    price = float(input("Enter Unit Price: "))
-    quantity = int(input("Enter Quantity: "))
-    low_stock = int(input("Enter Low Stock Threshold: "))
+    try:
+        price = float(input("Enter Unit Price: "))
+        quantity = int(input("Enter Quantity: "))
+        low_stock = int(input("Enter Low Stock Threshold: "))
+
+    except ValueError:
+        print("Invalid numeric input")
+        return
 
     products[sku] = Product(
         sku,
@@ -131,7 +136,12 @@ def restock_product():
         print("Product not found")
         return
 
-    amount = int(input("Enter restock quantity: "))
+    try:
+        amount = int(input("Enter restock quantity: "))
+
+    except ValueError:
+        print("Invalid numeric input")
+        return
 
     try:
         products[sku].restock(amount)
@@ -148,7 +158,12 @@ def record_sale():
         print("Product not found")
         return
 
-    quantity = int(input("Enter sale quantity: "))
+    try:
+        quantity = int(input("Enter sale quantity: "))
+
+    except ValueError:
+        print("Invalid numeric input")
+        return
 
     try:
         products[sku].sell(quantity)
@@ -255,6 +270,50 @@ def update_product():
         product.price = float(price)
 
     print("Product updated successfully")
+
+def run_tests():
+
+    p = Product("P100", "Notebook", "Office", 2.50, 20, 5)
+
+    assert p.quantity == 20
+
+    p.restock(10)
+    assert p.quantity == 30
+
+    p.sell(5)
+    assert p.quantity == 25
+
+    assert p.is_low_stock() is False
+
+    low_item = Product("P200", "Pen", "Office", 1.00, 3, 5)
+    assert low_item.is_low_stock() is True
+
+    try:
+        Product("P300", "Bad", "Office", 1.00, -1, 5)
+        assert False
+
+    except ValueError:
+        pass
+
+    quantity_before = p.quantity
+
+    try:
+        p.sell(100)
+        assert False
+
+    except ValueError:
+        assert p.quantity == quantity_before
+
+    try:
+        p.restock(0)
+        assert False
+
+    except ValueError:
+        pass
+
+    print("All tests passed.")
+
+run_tests()
 
 
 while True:

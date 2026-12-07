@@ -318,3 +318,94 @@ Oversell rejected
 Actual:
 Passed
 -------------
+
+# Week 10 Test Log
+
+Test 1
+Valid Product Creation
+
+Expected:
+Quantity = 20
+
+Actual:
+Passed
+
+Test 2
+Restock Product
+
+Expected:
+Quantity increases from 20 to 30
+
+Actual:
+Passed
+
+Test 3
+Valid Sale
+
+Expected:
+Quantity decreases from 30 to 25
+
+Actual:
+Passed
+
+Test 4
+Normal Stock Check
+
+Expected:
+False
+
+Actual:
+Passed
+
+Test 5
+Low Stock Check
+
+Expected:
+True
+
+Actual:
+Passed
+
+Test 6
+Negative Quantity
+
+Expected:
+ValueError raised
+
+Actual:
+Passed
+
+Test 7
+Oversell Attempt
+
+Expected:
+ValueError raised
+
+Actual:
+Passed
+
+Test 8
+Oversell Preserves Quantity
+
+Expected:
+Quantity unchanged after failed sale
+
+Actual:
+Passed
+
+Test Suite Result
+
+Expected:
+All tests passed.
+
+Actual:
+All tests passed.
+
+Test 9
+Restock Zero
+
+Expected:
+ValueError raised
+
+Actual:
+Passed
