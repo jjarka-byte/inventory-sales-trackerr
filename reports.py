@@ -1,6 +1,6 @@
 # Jacob Arkaah
 
-# Final reports
+# Final Project
 
 
 def inventory_report(products):
