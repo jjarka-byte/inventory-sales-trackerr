@@ -23,21 +23,22 @@ def add_product(products):
         price = float(input("Enter Unit Price: "))
         quantity = int(input("Enter Quantity: "))
         low_stock = int(input("Enter Low Stock Threshold: "))
-
     except ValueError:
         print("Invalid numeric input")
         return
 
-    products[sku] = Product(
-        sku,
-        name,
-        category,
-        price,
-        quantity,
-        low_stock
-    )
-
-    print("Product added successfully")
+    try:
+        products[sku] = Product(
+            sku,
+            name,
+            category,
+            price,
+            quantity,
+            low_stock
+        )
+        print("Product added successfully")
+    except ValueError as error:
+        print(error)
 
 
 def find_product_by_sku(products):
@@ -52,7 +53,6 @@ def find_product_by_sku(products):
         print(f"Price: ${product.price:.2f}")
         print(f"Quantity: {product.quantity}")
         print(f"Low Stock Threshold: {product.low_stock}")
-
     else:
         print("Product not found")
 
@@ -63,7 +63,6 @@ def search_product_name(products):
     found = False
 
     for sku, product in products.items():
-
         if search_text in product.name.lower():
             print("\n-------------------")
             print(f"SKU: {product.sku}")
@@ -71,7 +70,6 @@ def search_product_name(products):
             print(f"Category: {product.category}")
             print(f"Price: ${product.price:.2f}")
             print(f"Quantity: {product.quantity}")
-
             found = True
 
     if not found:
@@ -87,7 +85,6 @@ def restock_product(products):
 
     try:
         amount = int(input("Enter restock quantity: "))
-
     except ValueError:
         print("Invalid numeric input")
         return
@@ -95,7 +92,6 @@ def restock_product(products):
     try:
         products[sku].restock(amount)
         print("Inventory updated")
-
     except ValueError as error:
         print(error)
 
@@ -109,14 +105,12 @@ def record_sale(products, sales_history):
 
     try:
         quantity = int(input("Enter sale quantity: "))
-
     except ValueError:
         print("Invalid numeric input")
         return
 
     try:
         products[sku].sell(quantity)
-
     except ValueError as error:
         print(error)
         return
@@ -134,3 +128,38 @@ def record_sale(products, sales_history):
 
     print(f"Subtotal: ${subtotal:.2f}")
     print(f"Remaining Quantity: {products[sku].quantity}")
+
+
+def update_product(products):
+    sku = input("Enter SKU: ").strip().upper()
+
+    if sku not in products:
+        print("Product not found")
+        return
+
+    product = products[sku]
+
+    print("Leave blank to keep current value.")
+
+    name = input(f"Name ({product.name}): ").strip()
+    category = input(f"Category ({product.category}): ").strip()
+    price = input(f"Price ({product.price:.2f}): ").strip()
+
+    if price:
+        try:
+            new_price = float(price)
+            if new_price <= 0:
+                print("Price must be positive")
+                return
+            product.price = new_price
+        except ValueError:
+            print("Invalid numeric input")
+            return
+
+    if name:
+        product.name = name
+
+    if category:
+        product.category = category
+
+    print("Product updated successfully")

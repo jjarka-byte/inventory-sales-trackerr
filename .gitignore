@@ -1,0 +1,7 @@
+# Jacob Arkaah
+# Final Project
+
+__pycache__/
+*.py[cod]
+.venv/
+.idea/

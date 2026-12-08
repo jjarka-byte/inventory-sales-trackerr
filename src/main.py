@@ -6,13 +6,20 @@ from inventory import (
     find_product_by_sku,
     search_product_name,
     restock_product,
-    record_sale
+    record_sale,
+    update_product
 )
 
 from reports import (
     inventory_report,
     low_stock_report,
     sales_history_report
+)
+
+from storage import (
+    save_data,
+    load_products,
+    load_sales
 )
 
 products = {}
@@ -29,16 +36,22 @@ def display_menu():
     print("6. Inventory Report")
     print("7. Low Stock Report")
     print("8. Sales History Report")
-    print("9. Quit")
+    print("9. Update Product")
+    print("10. Save Data")
+    print("11. Load Data")
+    print("12. Quit")
 
 
 if __name__ == "__main__":
+
+    products = load_products(products)
+    sales_history = load_sales(sales_history)
 
     while True:
 
         display_menu()
 
-        choice = input("Enter choice: ")
+        choice = input("Enter choice: ").strip()
 
         if choice == "1":
             add_product(products)
@@ -65,6 +78,17 @@ if __name__ == "__main__":
             sales_history_report(sales_history)
 
         elif choice == "9":
+            update_product(products)
+
+        elif choice == "10":
+            save_data(products, sales_history)
+            print("Data saved successfully")
+
+        elif choice == "11":
+            products = load_products(products)
+            sales_history = load_sales(sales_history)
+
+        elif choice == "12":
             print("Goodbye")
             break
 
