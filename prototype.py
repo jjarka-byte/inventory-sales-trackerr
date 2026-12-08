@@ -2,45 +2,8 @@
 
 # Final Project
 
-class Product:
 
-    def __init__(self, sku, name, category, price, quantity, low_stock):
-        if quantity < 0:
-            raise ValueError("Quantity cannot be negative")
-
-        self.sku = sku
-        self.name = name
-        self.category = category
-        self.price = price
-        self.quantity = quantity
-        self.low_stock = low_stock
-
-    def restock(self, amount):
-        if amount <= 0:
-            raise ValueError("Invalid quantity")
-
-        self.quantity += amount
-
-    def sell(self, amount):
-        if amount <= 0:
-            raise ValueError("Invalid quantity")
-
-        if amount > self.quantity:
-            raise ValueError("Oversell rejected")
-
-        self.quantity -= amount
-
-    def is_low_stock(self):
-        return self.quantity <= self.low_stock
-
-    def __str__(self):
-        return (
-            f"{self.sku} | "
-            f"{self.name} | "
-            f"{self.category} | "
-            f"${self.price:.2f} | "
-            f"Qty: {self.quantity}"
-        )
+from models import Product
 
 products = {}
 
@@ -313,45 +276,46 @@ def run_tests():
 
     print("All tests passed.")
 
-run_tests()
+if __name__ == "__main__":
 
+    run_tests()
 
-while True:
+    while True:
 
-    display_menu()
+        display_menu()
 
-    choice = input("Enter choice: ")
+        choice = input("Enter choice: ")
 
-    if choice == "1":
-        add_product()
+        if choice == "1":
+            add_product()
 
-    elif choice == "2":
-        find_product_by_sku()
+        elif choice == "2":
+            find_product_by_sku()
 
-    elif choice == "3":
-        search_product_name()
+        elif choice == "3":
+            search_product_name()
 
-    elif choice == "4":
-        restock_product()
+        elif choice == "4":
+            restock_product()
 
-    elif choice == "5":
-        record_sale()
+        elif choice == "5":
+            record_sale()
 
-    elif choice == "6":
-        inventory_report()
+        elif choice == "6":
+            inventory_report()
 
-    elif choice == "7":
-        low_stock_report()
+        elif choice == "7":
+            low_stock_report()
 
-    elif choice == "8":
-        sales_history_report()
+        elif choice == "8":
+            sales_history_report()
 
-    elif choice == "9":
-        update_product()
+        elif choice == "9":
+            update_product()
 
-    elif choice == "10":
-        print("Goodbye")
-        break
+        elif choice == "10":
+            print("Goodbye")
+            break
 
-    else:
-        print("Invalid menu choice")
+        else:
+            print("Invalid menu choice")

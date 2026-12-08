@@ -70,9 +70,14 @@ def add_product():
 
     name = input("Enter Product Name: ").strip()
     category = input("Enter Category: ").strip()
-    price = float(input("Enter Unit Price: "))
-    quantity = int(input("Enter Quantity: "))
-    low_stock = int(input("Enter Low Stock Threshold: "))
+    try:
+        price = float(input("Enter Unit Price: "))
+        quantity = int(input("Enter Quantity: "))
+        low_stock = int(input("Enter Low Stock Threshold: "))
+
+    except ValueError:
+        print("Invalid numeric input")
+        return
 
     products[sku] = Product(
         sku,
@@ -92,6 +97,7 @@ def find_product_by_sku():
     if sku in products:
         product = products[sku]
 
+        print(f"SKU: {product.sku}")
         print(f"Name: {product.name}")
         print(f"Category: {product.category}")
         print(f"Price: ${product.price:.2f}")
@@ -110,13 +116,12 @@ def search_product_name():
     for sku, product in products.items():
 
         if search_text in product.name.lower():
-
             print("\n-------------------")
-            print(f"SKU: {sku}")
-            print(f"Name: {product['name']}")
-            print(f"Category: {product['category']}")
-            print(f"Price: ${product['price']:.2f}")
-            print(f"Quantity: {product['quantity']}")
+            print(f"SKU: {product.sku}")
+            print(f"Name: {product.name}")
+            print(f"Category: {product.category}")
+            print(f"Price: ${product.price:.2f}")
+            print(f"Quantity: {product.quantity}")
 
             found = True
 
@@ -131,19 +136,19 @@ def restock_product():
         print("Product not found")
         return
 
-    amount = int(input("Enter restock quantity: "))
+    try:
+        amount = int(input("Enter restock quantity: "))
 
-    if amount <= 0:
-        print("Invalid quantity")
+    except ValueError:
+        print("Invalid numeric input")
         return
 
     try:
         products[sku].restock(amount)
         print("Inventory updated")
+
     except ValueError as error:
         print(error)
-
-    print("Inventory updated")
 
 
 def record_sale():
@@ -153,27 +158,25 @@ def record_sale():
         print("Product not found")
         return
 
-    quantity = int(input("Enter sale quantity: "))
+    try:
+        quantity = int(input("Enter sale quantity: "))
 
-    if quantity <= 0:
-        print("Invalid quantity")
+    except ValueError:
+        print("Invalid numeric input")
         return
 
     try:
         products[sku].sell(quantity)
+
     except ValueError as error:
         print(error)
-        return
-        print("Oversell rejected")
         return
 
     subtotal = quantity * products[sku].price
 
-    products[sku]["quantity"] -= quantity
-
     sale = {
         "sku": sku,
-        "name": products[sku]["name"],
+        "name": products[sku].name,
         "quantity": quantity,
         "subtotal": subtotal
     }
@@ -181,8 +184,7 @@ def record_sale():
     sales_history.append(sale)
 
     print(f"Subtotal: ${subtotal:.2f}")
-    print(f"Remaining Quantity: {products[sku]['quantity']}")
-
+    print(f"Remaining Quantity: {products[sku].quantity}")
 
 def inventory_report():
 
@@ -196,11 +198,11 @@ def inventory_report():
 
         print("\n-------------------")
         print(f"SKU: {sku}")
-        print(f"Name: {product['name']}")
-        print(f"Category: {product['category']}")
-        print(f"Price: ${product['price']:.2f}")
-        print(f"Quantity: {product['quantity']}")
-        print(f"Low Stock Threshold: {product['low_stock']}")
+        print(f"Name: {product.name}")
+        print(f"Category: {product.category}")
+        print(f"Price: ${product.price:.2f}")
+        print(f"Quantity: {product.quantity}")
+        print(f"Low Stock Threshold: {product.low_stock}")
 
 
 def low_stock_report():
@@ -211,12 +213,12 @@ def low_stock_report():
 
     for sku, product in products.items():
 
-        if product["quantity"] <= product["low_stock"]:
+        if product.is_low_stock():
 
             print("\n-------------------")
-            print(f"SKU: {sku}")
-            print(f"Name: {product['name']}")
-            print(f"Quantity: {product['quantity']}")
+            print(f"SKU: {product.sku}")
+            print(f"Name: {product.name}")
+            print(f"Quantity: {product.quantity}")
 
             found = True
 
@@ -254,20 +256,64 @@ def update_product():
 
     print("Leave blank to keep current value.")
 
-    name = input(f"Name ({product['name']}): ").strip()
-    category = input(f"Category ({product['category']}): ").strip()
-    price = input(f"Price ({product['price']}): ").strip()
+    name = input(f"Name ({product.name}): ").strip()
+    category = input(f"Category ({product.category}): ").strip()
+    price = input(f"Price ({product.price}): ").strip()
 
     if name:
-        product["name"] = name
+        product.name = name
 
     if category:
-        product["category"] = category
+        product.category = category
 
     if price:
-        product["price"] = float(price)
+        product.price = float(price)
 
     print("Product updated successfully")
+
+def run_tests():
+
+    p = Product("P100", "Notebook", "Office", 2.50, 20, 5)
+
+    assert p.quantity == 20
+
+    p.restock(10)
+    assert p.quantity == 30
+
+    p.sell(5)
+    assert p.quantity == 25
+
+    assert p.is_low_stock() is False
+
+    low_item = Product("P200", "Pen", "Office", 1.00, 3, 5)
+    assert low_item.is_low_stock() is True
+
+    try:
+        Product("P300", "Bad", "Office", 1.00, -1, 5)
+        assert False
+
+    except ValueError:
+        pass
+
+    quantity_before = p.quantity
+
+    try:
+        p.sell(100)
+        assert False
+
+    except ValueError:
+        assert p.quantity == quantity_before
+
+    try:
+        p.restock(0)
+        assert False
+
+    except ValueError:
+        pass
+
+    print("All tests passed.")
+
+run_tests()
 
 
 while True:

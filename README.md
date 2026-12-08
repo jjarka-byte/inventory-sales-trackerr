@@ -409,3 +409,23 @@ ValueError raised
 
 Actual:
 Passed
+
+-------------------------
+# Week 11
+
+
+- Moved Product class into models.py
+- Created inventory.py
+  - add_product()
+  - find_product_by_sku()
+  - search_product_name()
+  - restock_product()
+  - record_sale()
+- Created reports.py
+  - inventory_report()
+  - low_stock_report()
+  - sales_history_report()
+- Created storage.py placeholder for future save/load features
+- Added main guard using if __name__ == "__main__":
+- Confirmed automated tests still pass
+- Confirmed menu system still works after integration
