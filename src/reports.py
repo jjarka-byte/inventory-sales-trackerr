@@ -9,11 +9,10 @@ def inventory_report(products):
         print("No products available")
         return
 
-    print("\n===== Inventory Report =====")
+    print(" Inventory Report =====")
 
     for sku, product in products.items():
 
-        print("\n-------------------")
         print(f"SKU: {sku}")
         print(f"Name: {product.name}")
         print(f"Category: {product.category}")
@@ -26,7 +25,7 @@ def low_stock_report(products):
 
     found = False
 
-    print("\n===== Low Stock Report =====")
+    print("Low Stock Report")
 
     for sku, product in products.items():
 
@@ -49,7 +48,7 @@ def sales_history_report(sales_history):
         print("No sales recorded")
         return
 
-    print("\n===== Sales History Report =====")
+    print("Sales History Report")
 
     for sale in sales_history:
 
@@ -59,3 +58,15 @@ def sales_history_report(sales_history):
             f"Qty: {sale['quantity']} | "
             f"Subtotal: ${sale['subtotal']:.2f}"
         )
+
+
+def transaction_history_report(transactions):
+
+    if not transactions:
+        print("No transactions recorded")
+        return
+
+    print("Transaction History Report")
+
+    for tx in transactions:
+        print(tx.format_summary())

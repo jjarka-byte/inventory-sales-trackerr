@@ -3,6 +3,9 @@
 
 
 
+from datetime import datetime
+
+
 class Product:
 
     def __init__(self, sku, name, category, price, quantity, low_stock):
@@ -62,3 +65,107 @@ class Product:
             f"${self.price:.2f} | "
             f"Qty: {self.quantity}"
         )
+
+
+class Transaction:
+
+    def __init__(self, transaction_id, sku, product_name, quantity, timestamp=None):
+        if not transaction_id or not str(transaction_id).strip():
+            raise ValueError("Transaction ID cannot be blank")
+        if not sku or not str(sku).strip():
+            raise ValueError("SKU cannot be blank")
+        if not product_name or not str(product_name).strip():
+            raise ValueError("Product name cannot be blank")
+        if int(quantity) <= 0:
+            raise ValueError("Transaction quantity must be positive")
+
+        self.transaction_id = str(transaction_id).strip()
+        self.sku = str(sku).strip().upper()
+        self.product_name = str(product_name).strip()
+        self.quantity = int(quantity)
+        self.timestamp = (
+            str(timestamp).strip()
+            if timestamp and str(timestamp).strip()
+            else datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        )
+
+    def format_summary(self):
+        return (
+            f"[{self.timestamp}] {self.transaction_id} | "
+            f"{self.sku} | {self.product_name} | Qty: {self.quantity}"
+        )
+
+    def to_dict(self):
+        return {
+            "type": "transaction",
+            "transaction_id": self.transaction_id,
+            "sku": self.sku,
+            "product_name": self.product_name,
+            "quantity": self.quantity,
+            "timestamp": self.timestamp
+        }
+
+    def __str__(self):
+        return self.format_summary()
+
+
+class Sale(Transaction):
+
+    def __init__(self, transaction_id, sku, product_name, quantity, unit_price, timestamp=None):
+        super().__init__(transaction_id, sku, product_name, quantity, timestamp)
+        if float(unit_price) < 0:
+            raise ValueError("Unit price cannot be negative")
+
+        self.unit_price = float(unit_price)
+        self.subtotal = round(self.quantity * self.unit_price, 2)
+
+    def format_summary(self):
+        return (
+            f"[{self.timestamp}] SALE {self.transaction_id} | "
+            f"{self.sku} | {self.product_name} | "
+            f"Qty: {self.quantity} | Unit: ${self.unit_price:.2f} | "
+            f"Subtotal: ${self.subtotal:.2f}"
+        )
+
+    def to_dict(self):
+        return {
+            "type": "sale",
+            "transaction_id": self.transaction_id,
+            "sku": self.sku,
+            "product_name": self.product_name,
+            "quantity": self.quantity,
+            "timestamp": self.timestamp,
+            "unit_price": self.unit_price,
+            "subtotal": self.subtotal,
+        }
+
+
+class Restock(Transaction):
+
+    def __init__(self, transaction_id, sku, product_name, quantity, unit_cost=0.0, timestamp=None):
+        super().__init__(transaction_id, sku, product_name, quantity, timestamp)
+        if float(unit_cost) < 0:
+            raise ValueError("Unit cost cannot be negative")
+
+        self.unit_cost = float(unit_cost)
+        self.total_cost = round(self.quantity * self.unit_cost, 2)
+
+    def format_summary(self):
+        return (
+            f"[{self.timestamp}] RESTOCK {self.transaction_id} | "
+            f"{self.sku} | {self.product_name} | "
+            f"Qty: +{self.quantity} | Unit Cost: ${self.unit_cost:.2f} | "
+            f"Total Cost: ${self.total_cost:.2f}"
+        )
+
+    def to_dict(self):
+        return {
+            "type": "restock",
+            "transaction_id": self.transaction_id,
+            "sku": self.sku,
+            "product_name": self.product_name,
+            "quantity": self.quantity,
+            "timestamp": self.timestamp,
+            "unit_cost": self.unit_cost,
+            "total_cost": self.total_cost,
+        }

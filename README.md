@@ -429,3 +429,20 @@ Passed
 - Added main guard using if __name__ == "__main__":
 - Confirmed automated tests still pass
 - Confirmed menu system still works after integration
+
+
+-------------------------
+# Week 12
+
+- Added JSON persistence such as save_data, load_products, load_sales, in storage.py
+- Created data/products.json and data/sales.json
+- Reorganized source files into src/ and configured .gitignore for pycache, venv, and idea
+- Committed and pushed Week 12 changes to GitHub
+
+-------------------------
+# Week 13
+
+- Added Transaction base class and Sale and Restock subclasses in models.py using super().__init__()
+- Implemented polymorphic, format_summary(), for Sale and Restock
+- Updated inventory.py to record Sale and Restock transactions and added transaction_history_report() in reports.py (menu option 13)
+- Verified acceptance check displaying both a Sale and a Restock through the shared transaction interface

@@ -2,11 +2,7 @@
 
 # Final Project
 
-#Jacob Arkaah
-
-# Final Project
-
-from models import Product
+from models import Product, Sale, Restock
 
 
 def add_product(products):
@@ -64,7 +60,6 @@ def search_product_name(products):
 
     for sku, product in products.items():
         if search_text in product.name.lower():
-            print("\n-------------------")
             print(f"SKU: {product.sku}")
             print(f"Name: {product.name}")
             print(f"Category: {product.category}")
@@ -76,7 +71,7 @@ def search_product_name(products):
         print("No matching products found")
 
 
-def restock_product(products):
+def restock_product(products, transactions=None):
     sku = input("Enter SKU: ").strip().upper()
 
     if sku not in products:
@@ -91,12 +86,22 @@ def restock_product(products):
 
     try:
         products[sku].restock(amount)
+        if transactions is not None:
+            tx_id = f"TX-{len(transactions) + 1:04d}"
+            restock_tx = Restock(
+                transaction_id=tx_id,
+                sku=products[sku].sku,
+                product_name=products[sku].name,
+                quantity=amount,
+                unit_cost=products[sku].price
+            )
+            transactions.append(restock_tx)
         print("Inventory updated")
     except ValueError as error:
         print(error)
 
 
-def record_sale(products, sales_history):
+def record_sale(products, sales_history, transactions=None):
     sku = input("Enter SKU: ").strip().upper()
 
     if sku not in products:
@@ -109,13 +114,15 @@ def record_sale(products, sales_history):
         print("Invalid numeric input")
         return
 
+    unit_price = products[sku].price
+
     try:
         products[sku].sell(quantity)
     except ValueError as error:
         print(error)
         return
 
-    subtotal = quantity * products[sku].price
+    subtotal = round(quantity * unit_price, 2)
 
     sale = {
         "sku": sku,
@@ -125,6 +132,17 @@ def record_sale(products, sales_history):
     }
 
     sales_history.append(sale)
+
+    if transactions is not None:
+        tx_id = f"TX-{len(transactions) + 1:04d}"
+        sale_tx = Sale(
+            transaction_id=tx_id,
+            sku=sku,
+            product_name=products[sku].name,
+            quantity=quantity,
+            unit_price=unit_price
+        )
+        transactions.append(sale_tx)
 
     print(f"Subtotal: ${subtotal:.2f}")
     print(f"Remaining Quantity: {products[sku].quantity}")
@@ -161,5 +179,3 @@ def update_product(products):
 
     if category:
         product.category = category
-
-    print("Product updated successfully")

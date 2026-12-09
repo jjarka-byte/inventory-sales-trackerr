@@ -13,7 +13,8 @@ from inventory import (
 from reports import (
     inventory_report,
     low_stock_report,
-    sales_history_report
+    sales_history_report,
+    transaction_history_report
 )
 
 from storage import (
@@ -24,10 +25,11 @@ from storage import (
 
 products = {}
 sales_history = []
+transactions = []
 
 
 def display_menu():
-    print("\nInventory and Sales Tracker")
+    print("Inventory and Sales Tracker")
     print("1. Add Product")
     print("2. Find Product by SKU")
     print("3. Search Product Name")
@@ -40,6 +42,7 @@ def display_menu():
     print("10. Save Data")
     print("11. Load Data")
     print("12. Quit")
+    print("13. Transaction History Report")
 
 
 if __name__ == "__main__":
@@ -63,10 +66,10 @@ if __name__ == "__main__":
             search_product_name(products)
 
         elif choice == "4":
-            restock_product(products)
+            restock_product(products, transactions)
 
         elif choice == "5":
-            record_sale(products, sales_history)
+            record_sale(products, sales_history, transactions)
 
         elif choice == "6":
             inventory_report(products)
@@ -91,6 +94,9 @@ if __name__ == "__main__":
         elif choice == "12":
             print("Goodbye")
             break
+
+        elif choice == "13":
+            transaction_history_report(transactions)
 
         else:
             print("Invalid menu choice")
