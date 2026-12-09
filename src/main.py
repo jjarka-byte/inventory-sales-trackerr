@@ -14,6 +14,7 @@ from reports import (
     inventory_report,
     low_stock_report,
     sales_history_report,
+    sales_summary_reports,
     transaction_history_report
 )
 
@@ -43,6 +44,7 @@ def display_menu():
     print("11. Load Data")
     print("12. Quit")
     print("13. Transaction History Report")
+    print("14. Sales Summary Report")
 
 
 if __name__ == "__main__":
@@ -97,6 +99,9 @@ if __name__ == "__main__":
 
         elif choice == "13":
             transaction_history_report(transactions)
+
+        elif choice == "14":
+            sales_summary_reports(sales_history, products)
 
         else:
             print("Invalid menu choice")

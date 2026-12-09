@@ -22,5 +22,13 @@
     "price": 6.0,
     "quantity": 2,
     "low_stock": 3
+  },
+  "P999": {
+    "sku": "P999",
+    "name": "Test Test",
+    "category": "Testing",
+    "price": 5.0,
+    "quantity": 10,
+    "low_stock": 2
   }
 }

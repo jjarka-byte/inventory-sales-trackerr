@@ -439,6 +439,39 @@ Passed
 - Reorganized source files into src/ and configured .gitignore for pycache, venv, and idea
 - Committed and pushed Week 12 changes to GitHub
 
+Test 1
+
+Saved products and sales to JSON files.
+
+Expected:
+Data written to products.json and sales.json
+
+Actual:
+Passed
+
+
+Test 2
+
+Exited and restarted the program.
+
+Expected:
+Products and sales loaded from saved JSON files
+
+Actual:
+Passed
+
+
+Test 3
+
+Verified inventory and sales totals after reload.
+
+Expected:
+Inventory quantities and sales totals match values before exit
+
+Actual:
+Passed
+
+
 -------------------------
 # Week 13
 
@@ -447,6 +480,17 @@ Passed
 - Updated inventory.py to record Sale and Restock transactions and added transaction_history_report() in reports.py (menu option 13)
 - Verified acceptance check displaying both a Sale and a Restock through the shared transaction interface
 
+# Week 13 Acceptance Check
+
+Test 1
+
+Recorded one Sale transaction and one Restock transaction.
+
+Expected:
+Both transactions displayed through the shared transaction interface using format_summary().
+
+Actual:
+Passed
 ----------------------------
 
 # Week 14
@@ -482,4 +526,92 @@ Test 5
 Recursive transaction quantity total
 Expected: Matches standard report total
 Actual: Passed
+
+-----------------------------
+
+# Week 15
+
+# Week 15 Test Summary
+
+Test 1
+Normal Sale
+Expected: Quantity decreases and subtotal is calculated
+Actual: Passed
+
+Test 2
+Oversell Attempt
+Expected: Sale rejected and quantity unchanged
+Actual: Passed
+
+Test 3
+Duplicate SKU
+Expected: Product rejected
+Actual: Passed
+
+Test 4
+Blank Product Name
+Expected: Product rejected
+Actual: Passed
+
+Test 5
+Low Stock Check
+Expected: Product appears in low-stock report
+Actual: Passed
+
+Test 6
+Product Search
+Expected: Partial name search returns matching product
+Actual: Passed
+
+Test 7
+Restock Product
+Expected: Quantity increases
+Actual: Passed
+
+Test 8
+Update Product
+Expected: Product updated without affecting sales history
+Actual: Passed
+
+Test 9
+Save Data
+Expected: JSON files created
+Actual: Passed
+
+Test 10
+Load Data
+Expected: Data restored from JSON files
+Actual: Passed
+
+Test 11
+Malformed JSON
+Expected: Existing data preserved
+Actual: Passed
+
+Test 12
+Recursive Transaction Total
+Expected: Matches standard total
+Actual: Passed
+
+- Completed inventory report
+- Completed low-stock report
+- Completed sales history report
+- Added total revenue reporting
+- Added units sold reporting
+- Added sales by product reporting
+- Added sales by category reporting
+- Added best-selling product report
+- Documented tie rule for best-selling product
+
+# Week 15 Acceptance Check
+
+Test 1
+
+Generated Sales Summary Report.
+
+Expected:
+Display sales by product, sales by category, best-selling product, and tie rule.
+
+Actual:
+Passed
 
