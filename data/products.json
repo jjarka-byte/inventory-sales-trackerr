@@ -1,18 +1,26 @@
 {
-  "5": {
-    "sku": "5",
-    "name": "10",
-    "category": "0",
-    "price": 2.0,
-    "quantity": 3,
-    "low_stock": 1
-  },
   "P100": {
     "sku": "P100",
     "name": "Notebook",
     "category": "Office",
     "price": 2.5,
     "quantity": 8,
+    "low_stock": 3
+  },
+  "P101": {
+    "sku": "P101",
+    "name": "Gel Pen",
+    "category": "Office",
+    "price": 1.25,
+    "quantity": 15,
+    "low_stock": 5
+  },
+  "P102": {
+    "sku": "P102",
+    "name": "Stapler",
+    "category": "Office",
+    "price": 6.0,
+    "quantity": 2,
     "low_stock": 3
   }
 }

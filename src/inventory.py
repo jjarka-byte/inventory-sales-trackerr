@@ -5,11 +5,40 @@
 from models import Product, Sale, Restock
 
 
+def _prompt_existing_product(products):
+    sku = input("Enter SKU: ").strip().upper()
+    if not sku:
+        print("SKU cannot be blank")
+        return None
+    if sku not in products:
+        print(f"Product not found for SKU '{sku}'")
+        return None
+    return products[sku]
+
+
+def _prompt_positive_int(prompt_text, label):
+    try:
+        value = int(input(prompt_text))
+    except ValueError:
+        print(f"{label} must be a whole number")
+        return None
+    if value <= 0:
+        print(f"{label} must be greater than 0")
+        return None
+    return value
+
+
+def _next_tx_id(transactions):
+    return f"TX-{len(transactions) + 1:04d}"
+
+
 def add_product(products):
     sku = input("Enter SKU: ").strip().upper()
-
+    if not sku:
+        print("SKU cannot be blank")
+        return
     if sku in products:
-        print("Duplicate SKU rejected")
+        print(f"Duplicate SKU rejected: '{sku}' already exists")
         return
 
     name = input("Enter Product Name: ").strip()
@@ -20,7 +49,7 @@ def add_product(products):
         quantity = int(input("Enter Quantity: "))
         low_stock = int(input("Enter Low Stock Threshold: "))
     except ValueError:
-        print("Invalid numeric input")
+        print("Invalid numeric input: enter numbers for price, quantity, and low-stock threshold")
         return
 
     try:
@@ -34,31 +63,32 @@ def add_product(products):
         )
         print("Product added successfully")
     except ValueError as error:
-        print(error)
+        print(f"Could not add product: {error}")
 
 
 def find_product_by_sku(products):
-    sku = input("Enter SKU: ").strip().upper()
+    product = _prompt_existing_product(products)
+    if product is None:
+        return
+    assert product is not None
 
-    if sku in products:
-        product = products[sku]
-
-        print(f"SKU: {product.sku}")
-        print(f"Name: {product.name}")
-        print(f"Category: {product.category}")
-        print(f"Price: ${product.price:.2f}")
-        print(f"Quantity: {product.quantity}")
-        print(f"Low Stock Threshold: {product.low_stock}")
-    else:
-        print("Product not found")
+    print(f"SKU: {product.sku}")
+    print(f"Name: {product.name}")
+    print(f"Category: {product.category}")
+    print(f"Price: ${product.price:.2f}")
+    print(f"Quantity: {product.quantity}")
+    print(f"Low Stock Threshold: {product.low_stock}")
 
 
 def search_product_name(products):
     search_text = input("Enter product name: ").strip().lower()
+    if not search_text:
+        print("Search text cannot be blank")
+        return
 
     found = False
 
-    for sku, product in products.items():
+    for _, product in products.items():
         if search_text in product.name.lower():
             print(f"SKU: {product.sku}")
             print(f"Name: {product.name}")
@@ -68,65 +98,58 @@ def search_product_name(products):
             found = True
 
     if not found:
-        print("No matching products found")
+        print(f"No matching products found for '{search_text}'")
 
 
 def restock_product(products, transactions=None):
-    sku = input("Enter SKU: ").strip().upper()
+    product = _prompt_existing_product(products)
+    if product is None:
+        return
+    assert product is not None
 
-    if sku not in products:
-        print("Product not found")
+    amount = _prompt_positive_int("Enter restock quantity: ", "Restock quantity")
+    if amount is None:
         return
 
     try:
-        amount = int(input("Enter restock quantity: "))
-    except ValueError:
-        print("Invalid numeric input")
-        return
-
-    try:
-        products[sku].restock(amount)
+        product.restock(amount)
         if transactions is not None:
-            tx_id = f"TX-{len(transactions) + 1:04d}"
             restock_tx = Restock(
-                transaction_id=tx_id,
-                sku=products[sku].sku,
-                product_name=products[sku].name,
+                transaction_id=_next_tx_id(transactions),
+                sku=product.sku,
+                product_name=product.name,
                 quantity=amount,
-                unit_cost=products[sku].price
+                unit_cost=product.price
             )
             transactions.append(restock_tx)
         print("Inventory updated")
     except ValueError as error:
-        print(error)
+        print(f"Restock failed: {error}")
 
 
 def record_sale(products, sales_history, transactions=None):
-    sku = input("Enter SKU: ").strip().upper()
+    product = _prompt_existing_product(products)
+    if product is None:
+        return
+    assert product is not None
 
-    if sku not in products:
-        print("Product not found")
+    quantity = _prompt_positive_int("Enter sale quantity: ", "Sale quantity")
+    if quantity is None:
         return
 
-    try:
-        quantity = int(input("Enter sale quantity: "))
-    except ValueError:
-        print("Invalid numeric input")
-        return
-
-    unit_price = products[sku].price
+    unit_price = product.price
 
     try:
-        products[sku].sell(quantity)
+        product.sell(quantity)
     except ValueError as error:
-        print(error)
+        print(f"Sale failed: {error}")
         return
 
     subtotal = round(quantity * unit_price, 2)
 
     sale = {
-        "sku": sku,
-        "name": products[sku].name,
+        "sku": product.sku,
+        "name": product.name,
         "quantity": quantity,
         "subtotal": subtotal
     }
@@ -134,28 +157,24 @@ def record_sale(products, sales_history, transactions=None):
     sales_history.append(sale)
 
     if transactions is not None:
-        tx_id = f"TX-{len(transactions) + 1:04d}"
         sale_tx = Sale(
-            transaction_id=tx_id,
-            sku=sku,
-            product_name=products[sku].name,
+            transaction_id=_next_tx_id(transactions),
+            sku=product.sku,
+            product_name=product.name,
             quantity=quantity,
             unit_price=unit_price
         )
         transactions.append(sale_tx)
 
     print(f"Subtotal: ${subtotal:.2f}")
-    print(f"Remaining Quantity: {products[sku].quantity}")
+    print(f"Remaining Quantity: {product.quantity}")
 
 
 def update_product(products):
-    sku = input("Enter SKU: ").strip().upper()
-
-    if sku not in products:
-        print("Product not found")
+    product = _prompt_existing_product(products)
+    if product is None:
         return
-
-    product = products[sku]
+    assert product is not None
 
     print("Leave blank to keep current value.")
 
@@ -167,11 +186,11 @@ def update_product(products):
         try:
             new_price = float(price)
             if new_price <= 0:
-                print("Price must be positive")
+                print("Price must be greater than 0")
                 return
             product.price = new_price
         except ValueError:
-            print("Invalid numeric input")
+            print("Price must be a valid number")
             return
 
     if name:

@@ -442,7 +442,44 @@ Passed
 -------------------------
 # Week 13
 
-- Added Transaction base class and Sale and Restock subclasses in models.py using super().__init__()
+- Added transaction base class and Sale and Restock subclasses in models.py using super().__init__()
 - Implemented polymorphic, format_summary(), for Sale and Restock
 - Updated inventory.py to record Sale and Restock transactions and added transaction_history_report() in reports.py (menu option 13)
 - Verified acceptance check displaying both a Sale and a Restock through the shared transaction interface
+
+----------------------------
+
+# Week 14
+
+- Added recursive helper total_transaction_quantities() in reports.py and verified it matches the standard total.
+- Cleaned up duplicate validation prompts and improved error messages in inventory.py.
+- Hardened storage.py against malformed JSON and invalid rows.
+- Tested blank inputs, negative quantities, malformed JSON, and invalid rows.
+
+# Week 14 Test Log
+
+Test 1
+Negative product quantity (-5)
+Expected: ValueError raised
+Actual: Passed
+
+Test 2
+Blank required input
+Expected: Rejected cleanly
+Actual: Passed
+
+Test 3
+Malformed JSON file
+Expected: Warning shown; existing data preserved
+Actual: Passed
+
+Test 4
+Invalid data rows
+Expected: Handled safely without crashing
+Actual: Passed
+
+Test 5
+Recursive transaction quantity total
+Expected: Matches standard report total
+Actual: Passed
+
