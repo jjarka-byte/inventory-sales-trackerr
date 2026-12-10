@@ -8,7 +8,7 @@ from datetime import datetime
 
 class Product:
 
-    def __init__(self, sku, name, category, price, quantity, low_stock):
+    def __init__(self, sku, name, category, price, quantity, low_stock, active=True):
         if not sku or not str(sku).strip():
             raise ValueError("SKU cannot be blank")
         if not name or not str(name).strip():
@@ -21,6 +21,8 @@ class Product:
             raise ValueError("Quantity cannot be negative")
         if low_stock < 0:
             raise ValueError("Low stock threshold cannot be negative")
+        if not isinstance(active, bool):
+            raise ValueError("Active status must be True or False")
 
         self.sku = str(sku).strip().upper()
         self.name = str(name).strip()
@@ -28,14 +30,24 @@ class Product:
         self.price = float(price)
         self.quantity = int(quantity)
         self.low_stock = int(low_stock)
+        self.active = active
+
+    def deactivate(self):
+        if not self.active:
+            raise ValueError("Product is already inactive")
+        self.active = False
 
     def restock(self, amount):
+        if not self.active:
+            raise ValueError("Cannot restock an inactive product")
         if amount <= 0:
             raise ValueError("Invalid quantity")
 
         self.quantity += amount
 
     def sell(self, amount):
+        if not self.active:
+            raise ValueError("Cannot sell an inactive product")
         if amount <= 0:
             raise ValueError("Invalid quantity")
 
@@ -45,7 +57,7 @@ class Product:
         self.quantity -= amount
 
     def is_low_stock(self):
-        return self.quantity <= self.low_stock
+        return self.active and self.quantity <= self.low_stock
 
     def to_dict(self):
         return {
@@ -54,16 +66,19 @@ class Product:
             "category": self.category,
             "price": self.price,
             "quantity": self.quantity,
-            "low_stock": self.low_stock
+            "low_stock": self.low_stock,
+            "active": self.active
         }
 
     def __str__(self):
+        status = "Active" if self.active else "Inactive"
         return (
             f"{self.sku} | "
             f"{self.name} | "
             f"{self.category} | "
             f"${self.price:.2f} | "
-            f"Qty: {self.quantity}"
+            f"Qty: {self.quantity} | "
+            f"{status}"
         )
 
 

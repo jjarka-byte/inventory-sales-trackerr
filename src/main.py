@@ -7,7 +7,8 @@ from inventory import (
     search_product_name,
     restock_product,
     record_sale,
-    update_product
+    update_product,
+    deactivate_product
 )
 
 from reports import (
@@ -45,6 +46,7 @@ def display_menu():
     print("12. Quit")
     print("13. Transaction History Report")
     print("14. Sales Summary Report")
+    print("15. Deactivate Product")
 
 
 if __name__ == "__main__":
@@ -102,6 +104,9 @@ if __name__ == "__main__":
 
         elif choice == "14":
             sales_summary_reports(sales_history, products)
+
+        elif choice == "15":
+            deactivate_product(products)
 
         else:
             print("Invalid menu choice")

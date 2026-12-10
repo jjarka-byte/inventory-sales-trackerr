@@ -1,3 +1,11 @@
+# Running the Project
+
+1. Clone the repository.
+2. Open the project in PyCharm.
+3. Create and activate a virtual environment.
+4. Run src/main.py.
+
+
 # Inventory and Sales Tracker
 
 # Store Scenario
@@ -615,3 +623,13 @@ Display sales by product, sales by category, best-selling product, and tie rule.
 Actual:
 Passed
 
+
+-----------------
+# Week 16
+
+- Verified project runs correctly from the src directory
+- Confirmed JSON data loads and saves correctly
+- Reviewed repository structure and documentation
+- Verified all reports and menu options function correctly
+- Prepared project for final submission
+- Confirmed only synthetic data is used

@@ -2,15 +2,12 @@
 
 # Final Project
 
-# Storage module placeholder
-# Future save/ load functions
-
 
 import json
 from pathlib import Path
 from models import Product
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 PRODUCTS_FILE = DATA_DIR / "products.json"
 SALES_FILE = DATA_DIR / "sales.json"
 
@@ -60,7 +57,8 @@ def load_products(current_products, products_path=PRODUCTS_FILE):
                 item["category"],
                 item["price"],
                 item["quantity"],
-                item["low_stock"]
+                item["low_stock"],
+                item.get("active", True)
             )
             loaded_products[product.sku] = product
         except (ValueError, TypeError) as error:

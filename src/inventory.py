@@ -78,6 +78,7 @@ def find_product_by_sku(products):
     print(f"Price: ${product.price:.2f}")
     print(f"Quantity: {product.quantity}")
     print(f"Low Stock Threshold: {product.low_stock}")
+    print(f"Active: {product.active}")
 
 
 def search_product_name(products):
@@ -95,6 +96,7 @@ def search_product_name(products):
             print(f"Category: {product.category}")
             print(f"Price: ${product.price:.2f}")
             print(f"Quantity: {product.quantity}")
+            print(f"Active: {product.active}")
             found = True
 
     if not found:
@@ -198,3 +200,18 @@ def update_product(products):
 
     if category:
         product.category = category
+
+    print("Product updated successfully")
+
+
+def deactivate_product(products):
+    product = _prompt_existing_product(products)
+    if product is None:
+        return
+    assert product is not None
+
+    try:
+        product.deactivate()
+        print(f"Product '{product.sku}' deactivated")
+    except ValueError as error:
+        print(f"Could not deactivate product: {error}")

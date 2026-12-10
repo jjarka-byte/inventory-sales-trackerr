@@ -19,6 +19,7 @@ def inventory_report(products):
         print(f"Price: ${product.price:.2f}")
         print(f"Quantity: {product.quantity}")
         print(f"Low Stock Threshold: {product.low_stock}")
+        print(f"Active: {product.active}")
 
 
 def low_stock_report(products):
